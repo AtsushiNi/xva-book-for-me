@@ -2,7 +2,7 @@
   voice.py 003 --kana  … 全文の読みを仮名で出す（誤読の点検用）
   voice.py 003         … 場面ごとの mp3 と、説明ごとの長さ voice.js を build/ch-003 に作る
 一度作った音は .cache/clips に残し、字幕か読みが変わった説明だけを作り直す。"""
-import sys,os,json,wave,hashlib,subprocess
+import sys,os,json,wave,hashlib,subprocess,fcntl
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from say import norm
 from voicevox_core.blocking import Onnxruntime,OpenJtalk,Synthesizer,VoiceModelFile
@@ -15,7 +15,11 @@ if '--kana' in sys.argv:
     for i,s in enumerate(caps):
         for k,x in enumerate(s):print(f'{i+1}-{k+1}',''.join(''.join(m.text for m in p.moras)+('、' if p.pause_mora else '') for p in jt.analyze(x)))
     sys.exit()
-os.makedirs(C+'/clips',exist_ok=True);os.makedirs(out+'/voice',exist_ok=True)
+os.makedirs(C+'/clips',exist_ok=True)
+lock=open(C+'/voice.lock','w') # 合成はCPUを使い切るので、章が重なったら順番を待つ
+try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+except BlockingIOError:print('ほかの章の合成が終わるのを待つ',flush=True);fcntl.flock(lock,fcntl.LOCK_EX)
+os.makedirs(out+'/voice',exist_ok=True)
 for f in os.listdir(out+'/voice'):os.remove(f'{out}/voice/{f}')
 y=Synthesizer(Onnxruntime.load_once(filename=C+'/ort/lib/libvoicevox_onnxruntime.so.1.17.3'),jt,acceleration_mode='CPU',cpu_num_threads=os.cpu_count())
 with VoiceModelFile.open(C+'/dl/2.vvm') as m:y.load_voice_model(m)
