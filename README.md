@@ -22,13 +22,16 @@
 | plan/DIAGNOSIS.md | 78問から判断した不足知識、理解済み知識、未確認事項 |
 | writing/STYLE_GUIDE.md | 用語・定義・因果関係・数式・文章・具体例の説明ルール |
 | writing/CASE_AND_NOTATION.md | 架空の統一事例、記号、符号、数値例 |
+| writing/HTML_GUIDE.md | HTML原稿の書き方、図表、表示確認、公開 |
+| writing/chapter-template.html | 章のHTMLのひな形 |
 | writing/REVIEW_GUIDE.md | レビューの観点、修正・完成条件 |
 | prompts/01_START.md ～ 06_AUDIT.md | 初回依頼、章執筆、独立レビュー、再開、複数章執筆、全体監査のプロンプト |
 | management/PROGRESS.md | 71章のステータス・見積文字数・実績・残課題 |
 | management/GLOSSARY.md | 章をまたぐ用語・表記台帳 |
 | management/ISSUES.md | 未確認事項・課題 |
 | management/DECISIONS.md | 変更の理由・決定履歴 |
-| manuscript/ | 執筆した原稿をch-001.mdから順次格納 |
+| docs/ | 書籍のHTML原稿（ch-001.html〜）、目次、共通デザイン。GitHub Pagesの公開元 |
+| manuscript/ | 第1章の旧Markdown版。更新しない |
 
 ## 重要な前提
 - 専門書・論文・Web等の調査は不要として作成しています。外部の書籍目次を新たに参照していません。
