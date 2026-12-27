@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101317);--ink:light-dark(#171a1f,#e6e8eb);--mute:light-dark(#5a6270,#9ba4b1);--rule:light-dark(#dde1e7,#2b313a);--zone:light-dark(#f4f6f9,#181d23);--in:light-dark(#1f4fd8,#8eaeff);--out:light-dark(#c2410c,#ff9d6b);--on:light-dark(#fff,#101317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:auto;padding:24px 16px 80px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.3;margin:0 0 4px;word-break:auto-phrase;text-wrap:balance}
+h2{font-size:22px;line-height:1.4;margin:48px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+:focus-visible{outline:2px solid var(--in);outline-offset:3px;border-radius:4px}
+#player{border:1px solid var(--rule);border-radius:16px;overflow:clip}
+#head{display:flex;gap:12px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--rule);font-weight:700;line-height:1.5}
+#head span{color:var(--in);flex:none}
+#stage{position:relative;container-type:inline-size;max-width:760px;margin:auto;aspect-ratio:600/420;cursor:pointer}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+.eq{position:absolute;transform:translate(-50%,-50%);font-size:4cqw;white-space:nowrap;line-height:1.2;opacity:0}
+.eq .katex{font-size:1.1em}
+#big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;background:var(--in);color:var(--on);cursor:pointer;display:grid;place-items:center}
+#big svg{position:static;width:38px;height:38px;fill:currentColor;margin-left:6px}
+#big[hidden]{display:none}
+#cap{margin:0;background:var(--zone);padding:14px 18px;min-height:calc(3.4em * 1.7);font-size:17px;line-height:1.7}
+@media(max-width:600px){#cap{min-height:calc(5.1em * 1.7);font-size:16px}}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}
+#ctl button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+#ctl #play{background:var(--in);color:var(--on);border-color:var(--in);min-width:84px}
+#seek{flex:1 1 200px;height:44px;accent-color:var(--in);margin:0 6px}
+#time{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+#list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:14px 10px;color:inherit;font:inherit;cursor:pointer}
+#list b{display:block}#list span{color:var(--mute);font-size:15px;line-height:1.75;display:block}
+#list button.on{background:var(--zone)}#list button.on b{color:var(--in)}
+svg text{font-family:inherit;fill:var(--mute)}
+.t{fill:var(--ink)!important;font-weight:700}.i{fill:var(--in)!important;font-weight:700}.o{fill:var(--out)!important;font-weight:700}.w{fill:var(--on)!important;font-weight:700}
+.m{text-anchor:middle}.e{text-anchor:end}
+.ax{stroke:var(--ink);stroke-width:2;fill:none}.gd{stroke:var(--rule);stroke-width:1.5;fill:none}.da{stroke:var(--mute);stroke-width:2;stroke-dasharray:6 6;fill:none}
+.li{stroke:var(--in);stroke-width:3.5;fill:none}.lo{stroke:var(--out);stroke-width:3.5;fill:none}.lk{stroke:var(--ink);stroke-width:5.5;fill:none}
+.fi{fill:var(--in)}.fo{fill:var(--out)}.fk{fill:var(--ink)}.fz{fill:var(--zone)}.fb{fill:var(--bg)}
+.bx{fill:var(--zone);stroke:var(--rule);stroke-width:1.5}
+@media(max-width:600px){#ctl{gap:6px;padding:6px 10px 12px}#ctl #seek{order:-1;flex-basis:100%}#ctl button{padding:0 8px}#ctl #play{min-width:56px}#time{order:-1;flex:1 1 100%;font-size:13px;text-align:right;line-height:1;margin-top:-6px}#ctl #snd{margin-left:auto}#big{width:64px;height:64px}}
+a{color:var(--in)}
+</style></head><body><main>
+<h1>{{H1}}</h1>
+<p class="lead">『XVAの理論・計測・銀行実務』第{{N}}章のアニメーション版。音声つき。取引と数値はすべて架空。</p>
+<div id="player">
+<div id="head"><span id="sec">{{N}}.1</span><div id="name"></div></div>
+<div id="stage"><svg id="art" viewBox="0 0 600 420" role="img" aria-label="解説の図。内容は下の字幕と台本に記す"></svg><div id="eqs"></div><button id="big" type="button" aria-label="最初から再生"><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z"/></svg></button></div>
+<p id="cap"></p>
+<div id="ctl"><button id="play" type="button">再生</button><button id="prev" type="button" aria-label="一つ前の説明へ">戻る</button><button id="next" type="button" aria-label="次の説明へ">次へ</button><input id="seek" type="range" min="0" step="0.05" value="0" aria-label="再生位置"><span id="time"></span><button id="snd" type="button" aria-label="音声の入り切り">音声あり</button><button id="rate" type="button" aria-label="再生速度">1倍</button></div>
+</div>
+<h2>場面と台本</h2>
+<p class="lead">見出しを押すと、その場面から再生する。音声は VOICEVOX:九州そら。{{LINKS}}</p>
+<div id="list"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="lib.js"></script>
+<script src="scenes.js"></script>
+<script src="voice.js"></script>
+<script src="player.js"></script>
+</body></html>

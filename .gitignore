@@ -1,2 +1,5 @@
 .DS_Store
 .claude/settings.local.json
+animation/.cache/
+animation/build/
+__pycache__/

@@ -23,6 +23,7 @@
 | writing/STYLE_GUIDE.md | 用語・定義・因果関係・数式・文章・具体例の説明ルール |
 | writing/CASE_AND_NOTATION.md | 共通の登場人物、例の選び方、記号、符号、数値例 |
 | writing/HTML_GUIDE.md | HTML原稿の書き方、図表、表示確認、公開 |
+| writing/ANIMATION_GUIDE.md | 章の完成後に作る音声つきアニメーションの手順 |
 | writing/chapter-template.html | 章のHTMLのひな形 |
 | writing/REVIEW_GUIDE.md | レビューの観点、修正・完成条件 |
 | prompts/01_START.md ～ 06_AUDIT.md | 初回依頼、章執筆、独立レビュー、再開、複数章執筆、全体監査のプロンプト |
@@ -31,6 +32,7 @@
 | management/ISSUES.md | 未確認事項・課題 |
 | management/DECISIONS.md | 変更の理由・決定履歴 |
 | docs/ | 書籍のHTML原稿（ch-001.html〜）、目次、共通デザイン。GitHub Pagesの公開元 |
+| animation/ | 章ごとのアニメーションの台本と図、共通部品、読み上げと検査の道具。完成したページはclaude.aiに置く |
 | manuscript/ | 第1章の旧Markdown版。更新しない |
 
 ## 重要な前提
