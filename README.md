@@ -21,7 +21,7 @@
 | plan/part-01.md ～ part-10.md | 71章それぞれの到達目標、前提章、節レベルの内容 |
 | plan/DIAGNOSIS.md | 78問から判断した不足知識、理解済み知識、未確認事項 |
 | writing/STYLE_GUIDE.md | 用語・定義・因果関係・数式・文章・具体例の説明ルール |
-| writing/CASE_AND_NOTATION.md | 架空の統一事例、記号、符号、数値例 |
+| writing/CASE_AND_NOTATION.md | 共通の登場人物、例の選び方、記号、符号、数値例 |
 | writing/HTML_GUIDE.md | HTML原稿の書き方、図表、表示確認、公開 |
 | writing/chapter-template.html | 章のHTMLのひな形 |
 | writing/REVIEW_GUIDE.md | レビューの観点、修正・完成条件 |
