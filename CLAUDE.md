@@ -13,7 +13,7 @@
 - `writing/HTML_GUIDE.md`：HTML原稿の書き方、図表、表示確認、公開
 - `writing/REVIEW_GUIDE.md`：レビュー基準と完成条件
 - `writing/CASE_AND_NOTATION.md`：登場人物、例の選び方、符号・記号、数値例のルール
-- `management/PROGRESS.md`、`management/GLOSSARY.md`、`management/ISSUES.md`、`management/DECISIONS.md`：セッション間の引継ぎと整合性管理
+- `management/PROGRESS.md`、`management/GLOSSARY.md`、`management/ISSUES.md`、`management/DECISIONS.md`、`management/CHAPTER_NOTES.md`（執筆済みの章の要約）：セッション間の引継ぎと整合性管理
 - `prompts/`：開始、執筆、レビュー、再開、全体監査の依頼文
 
 新しい指示をユーザーが明示した場合はそれを優先し、変更理由をDECISIONS.mdに記録する。無断で章の削除・追加・再番号付け・大幅な範囲変更を行わない。
@@ -31,7 +31,13 @@
 10. 目安36万字は制約ではない。文字数を満たすための冗長化、定義・導出・例の省略を禁止。必要な増減と理由はDECISIONS.mdへ。
 
 ## セッション開始
-ユーザーの指定から対象章を特定し、CLAUDE.md、BOOK_SPEC、TOCの該当部分、対象部の計画、STYLE_GUIDE、HTML_GUIDE、CASE_AND_NOTATION、PROGRESS、必要ならGLOSSARY/ISSUESを読む。既執筆の依存章は必要な範囲だけ確認。指定が曖昧ならPROGRESS上の次の未着手章を対象とする。
+ユーザーの指定から対象章を特定し、CLAUDE.md、BOOK_SPEC、TOCの該当部分、対象部の計画、STYLE_GUIDE、HTML_GUIDE、CASE_AND_NOTATION、PROGRESS、必要ならGLOSSARY/ISSUESを読む。既執筆の依存章はまずCHAPTER_NOTESの要約で確認し、足りないときだけ原稿の該当節を開く。指定が曖昧ならPROGRESS上の次の未着手章を対象とする。
+
+## 分業（コンテキストの節約）
+- 進行役（ユーザーと話すセッション）：章の指定、ユーザーの感想の受取り、方針の決定、commitを担う。原稿や共通資料の全文は原則として読まない。
+- 執筆役：章ごとに新しいサブエージェントを使う。執筆・表示確認・点検後の修正・記録の更新まで行い、進行役には10行程度で報告する。
+- 点検役：執筆役とは別の新しいサブエージェントを使う。原稿と資料だけを渡し、執筆時の意図や推論は渡さない。
+- 章の書き方全般に関わるユーザーの感想は、STYLE_GUIDEに反映してから次の章へ進む。
 
 ## セッション終了
-原稿・用語表・課題・進捗を整合させる。レビュー未実施なら draft、執筆者とは別の点検役の点検を受けて修正し、完成条件を満たした場合 reviewed とする。重要な未確認事項が残る場合は blocked または draft とし、理由を記録する。ユーザーに変更ファイル、完了章、残課題、次の章を簡潔に報告する。
+原稿・用語表・課題・進捗・章の要約台帳を整合させる。レビュー未実施なら draft、執筆者とは別の点検役の点検を受けて修正し、完成条件を満たした場合 reviewed とする。重要な未確認事項が残る場合は blocked または draft とし、理由を記録する。ユーザーに変更ファイル、完了章、残課題、次の章を簡潔に報告する。
