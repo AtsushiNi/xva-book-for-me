@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第5章　金利スワップの評価｜XVAの理論・計測・銀行実務</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/book.js"></script>
+</head>
+<body>
+<header class="top"><a href="index.html">XVAの理論・計測・銀行実務</a><button class="theme" type="button">表示</button><div class="bar"></div></header>
+<div class="page">
+<nav class="toc" aria-label="この章の節"><b>この章の内容</b></nav>
+<main><article>
+<p class="part">第1部　金融商品の価値評価</p>
+<h1>第5章　金利スワップの評価</h1>
+<h2>5.1　スワップ・FRA・OISの契約</h2>
+<p>法人Bは、変動金利で100億円を借りている。利息は1年ごとに、その時の市場の金利で決まる。金利が上がれば支払いが増えるので、向こう3年間の支払いを今日のうちに固定したい。借入れの契約を変えずにそうするため、法人Bは銀行Aと次の契約を結ぶ。向こう3年間、毎年、法人Bが銀行Aに固定金利の利息を払い、銀行Aが法人Bに変動金利の利息を払う。金利はどちらも想定元本100億円に掛け、固定金利は年2.20%とする。</p>
+<figure><b>図5.1　スワップを結ぶと、法人Bの支払いは固定の年2.20%にまとまる</b>
+<svg viewBox="0 0 360 168" role="img" aria-label="銀行Aは法人Bから固定2.20%を受け取り、法人Bへ変動金利を支払う。法人Bは受け取った変動金利を、そのまま借入先の利息に充てる。">
+<rect class="fz ax" x="2" y="52" width="70" height="54" rx="8"/><text class="t m" x="37" y="84">銀行A</text><rect class="fz ax" x="158" y="52" width="70" height="54" rx="8"/><text class="t m" x="193" y="84">法人B</text><rect class="fz ax" x="302" y="52" width="56" height="54" rx="8"/><text class="t m" x="330" y="84">借入先</text><path class="li" d="M156 66H83"/><path class="fi" d="M74 66l9 -5v10z"/><text class="ti m" x="115" y="54">固定 2.20%</text><path class="lo" d="M74 94H147"/><path class="fo" d="M156 94l-9 -5v10z"/><text class="to m" x="115" y="114">変動金利</text><path class="ax" d="M230 79H291"/><path class="fk" d="M300 79l-9 -5v10z"/><text class="m" x="265" y="67">変動金利</text><text class="t m" x="115" y="20">金利スワップ</text><text class="t m" x="265" y="20">もとの借入れ</text><text class="m" x="180" y="152">法人Bの差引き：固定 2.20%の支払い</text>
+</svg>
+<figcaption>矢印は利息の向きで、青は銀行Aの受取り、橙は銀行Aの支払いを表す。スワップでは元本を受け渡さない。</figcaption></figure>
+<p>このように、同じ通貨の固定金利と変動金利の利息を交換する取引を、<strong>金利スワップ</strong>（interest rate swap、IRS）という。利息の計算だけに使い、受け渡さない元本が<strong>想定元本</strong>（notional）である。契約の片側の一連の受払いを<strong>レグ</strong>（leg）と呼び、スワップは固定レグと変動レグからなる。固定金利を受け取る立場を固定受け、支払う立場を固定払いという。この契約では、銀行Aが固定受け、法人Bが固定払いである。</p>
+<h3>変動金利が決まる時点</h3>
+<p>変動金利には、契約で定めた市場の指標を使う。この章のIRSでは、1年の期間が始まる日にその時の1年金利を参照し、期間の終わりに利息を払う。金利を新しい値に決め直すことを<strong>リセット</strong>（reset）という。今日の1年金利は1.00%なので、1回目の利息は、今日のうちに $100\times1.00\%=1.00$ 億円に決まっている。</p>
+<figure><b>図5.2　今日決まっている変動利息は、1回目だけである</b>
+<svg viewBox="0 0 360 204" role="img" aria-label="銀行Aは1年後、2年後、3年後に固定の2.20億円を受け取る。変動の支払いは、1年後の1.00億円だけが今日決まり、2年後の分は1年後、3年後の分は2年後に決まる。">
+<text class="t m" x="45" y="14">今日</text><text class="t m" x="135" y="14">1年後</text><text class="t m" x="225" y="14">2年後</text><text class="t m" x="315" y="14">3年後</text><line class="ax" x1="20" x2="345" y1="82" y2="82"/><rect class="fi" x="122" y="55.6" width="26" height="26.4"/><text class="ti m" x="135" y="48.6">+2.20</text><rect class="fi" x="212" y="55.6" width="26" height="26.4"/><text class="ti m" x="225" y="48.6">+2.20</text><rect class="fi" x="302" y="55.6" width="26" height="26.4"/><text class="ti m" x="315" y="48.6">+2.20</text><rect class="fo" x="122" y="82" width="26" height="12"/><text class="to m" x="135" y="109">−1.00</text><rect class="lo" x="212" y="82" width="26" height="24" stroke-dasharray="4 3"/><text class="to m" x="225" y="121">−未定</text><rect class="lo" x="302" y="82" width="26" height="24" stroke-dasharray="4 3"/><text class="to m" x="315" y="121">−未定</text><path fill="none" class="ax" d="M45 150V166H135V159"/><path class="fk" d="M135 150l-4 9h8z"/><text class="m" x="90" y="184">1.00%に決定</text><path fill="none" class="ax" d="M135 150V166H225V159"/><path class="fk" d="M225 150l-4 9h8z"/><text class="m" x="180" y="184">1年後に決定</text><path fill="none" class="ax" d="M225 150V166H315V159"/><path class="fk" d="M315 150l-4 9h8z"/><text class="m" x="270" y="184">2年後に決定</text>
+</svg>
+<figcaption>銀行Aの受払い（億円）。破線の棒は金額が未定の利息で、高さに意味はない。下の矢印は、金利が決まる時点から支払う時点までを結ぶ。</figcaption></figure>
+<p>実際の決済では、同じ日の受取りと支払いを差し引くのが普通で、1年後には、法人Bが差額の1.20億円を銀行Aに払う。2回目と3回目は、どちらがいくら払うことになるのか、今日は分からない。それでも銀行Aは、この契約の今日の価値を答えなければならない。この章で解くのは、この問題である。</p>
+<h3>FRAとOIS</h3>
+<p>IRSの受払いを1回分だけ取り出し、将来の一つの期間に対して結ぶ契約が、第4章で使った<strong>FRA</strong>（forward rate agreement、金利先渡取引）である。IRSは、期間の異なるFRAを、同じ固定金利で束ねたものと見ることができる。ただし、IRSの1回目の変動金利は、契約の時点でもう決まっている。</p>
+<p><strong>OIS</strong>（overnight index swap）も固定金利と変動金利の交換だが、変動金利に翌日物、すなわち1日だけの貸し借りの金利を使う。各期間の変動利息は、毎日の金利で元利を繰り返し運用したときの利息である。期間中の $k$ 番目の金利を $r_k$、その日数を年に換算した長さを $d_k$ とすると、想定元本1円当たり $\prod_k(1+d_kr_k)-1$ 円になる。</p>
+<div class="scroll"><table>
+<thead><tr><th>契約</th><th>変動金利</th><th>変動利息が決まる時点</th><th>受払い</th></tr></thead>
+<tbody><tr><td>IRS（この章の例）</td><td>1年金利</td><td>各期間の初め</td><td>期間ごとに繰り返す</td></tr>
+<tr><td>FRA</td><td>将来の一つの期間の金利</td><td>その期間の初め</td><td>1回</td></tr>
+<tr><td>OIS</td><td>翌日物金利の複利</td><td>各期間の終わり</td><td>期間ごと。短い契約は満期に1回</td></tr></tbody></table></div>
+<h3>評価の前提</h3>
+<p>この章では、第4章の単一カーブの前提を引き継ぎ、次のように仮定する。</p>
+<ul>
+<li>割引と変動金利の計算に、同じ一組の割引係数を使う。変動金利の指標は、その時に市場で貸し借りできる金利そのものである。</li>
+<li>どの満期でも、借入れと運用の金利は等しい。割引債は、費用や制限なしに売買と空売りができる。</li>
+<li>当事者は約束を必ず履行し、担保の受渡しはない。</li>
+<li>固定と変動の利払日は同じで、期間はちょうど1年とみなす。</li>
+</ul>
+<p>今日の割引係数は次のとおりとする。右の列は、第3章の式(3.4)で隣り合う割引係数の比から求めた、最後の1年間のフォワード金利である。数値はすべて架空のもので、計算は丸める前の値で行う。</p>
+<div class="scroll"><table>
+<thead><tr><th>満期</th><th class="r">割引係数</th><th class="r">フォワード金利</th></tr></thead>
+<tbody><tr><td>1年</td><td class="r">0.990099</td><td class="r">1.00%</td></tr>
+<tr><td>2年</td><td class="r">0.970685</td><td class="r">2.00%</td></tr>
+<tr><td>3年</td><td class="r">0.942413</td><td class="r">3.00%</td></tr></tbody></table></div>
+<h2>5.2　固定レグの現在価値</h2>
+<p>固定レグの受取りは、毎年2.20億円と決まっている。確定した受取りなので、第1章で見たとおり、それぞれに割引係数を掛けて足せばよい。想定元本を $N$、契約の固定金利を $K$、利払いの時点を $t_1,\dots,t_n$、各期間の長さ（年）を $\delta_i$ とする。時点 $t_i$ の利息は $NK\delta_i$ なので、固定レグの今日の価値 $V_{\mathrm{fix}}$ は</p>
+<div class="math key">$$
+\begin{aligned}
+V_{\mathrm{fix}}(0)&amp;=\sum_{i=1}^{n}NK\delta_i\,P(0,t_i)=NK\,A_n,\\
+A_n&amp;=\sum_{i=1}^{n}\delta_i\,P(0,t_i)
+\end{aligned}
+\tag{5.1}
+$$</div>
+<p>となる。$A_n$ は、1年当たり1円の割合で利払日ごとに受け取る権利の価値で、<strong>年金現価</strong>（annuity）と呼ばれる。銀行Aとは別の記号である。例では、</p>
+<div class="math">$$
+\begin{aligned}
+A_3&amp;=0.990099+0.970685+0.942413=2.903197\\
+V_{\mathrm{fix}}(0)&amp;=100\times0.0220\times2.903197=6.39\ \text{億円}
+\end{aligned}
+$$</div>
+<p>である。固定金利を1bp（0.01%）上げると、毎年の受取りは100万円増え、固定レグの価値は約290万円増える。$A_n$ は、固定金利の差を今日の価値に直す換算率として、5.4節でもう一度使う。</p>
+<h2>5.3　変動レグの評価</h2>
+<p>変動レグでは、割引係数を掛ける相手の金額が決まっていない。そこで、将来の金利を予想する代わりに、変動利息と同じ受払いを、今日の市場でできる取引から作る。それに必要な費用が、変動利息の価値である。</p>
+<h3>一回の変動利息を複製する</h3>
+<p>2回目の変動利息を例にする。1年後の1年金利で決まり、2年後に支払われる利息である。これを受け取る側に立ち、次の三つの取引を組む。</p>
+<ol>
+<li>今日、1年後に100億円を受け取る割引債を買う。</li>
+<li>今日、2年後に100億円を払う割引債を空売りする。今日から2年間の借入れと同じである。</li>
+<li>1年後に、割引債から受け取った100億円を、その時の市場の1年金利で1年間運用する。</li>
+</ol>
+<figure><b>図5.3　2回目の変動利息は、割引債の売買と1年後の運用で作れる</b>
+<svg viewBox="0 0 360 540" role="img" aria-label="1年満期の割引債を買い、2年満期の割引債を空売りし、1年後に受け取る100億円を市場の1年金利で運用する。合計は、今日1.94億円の支払い、1年後は0、2年後は変動利息の受取りだけになる。">
+<text class="t m" x="70" y="14">今日</text><text class="t m" x="195" y="14">1年後</text><text class="t m" x="320" y="14">2年後</text><text x="4" y="42">① 1年満期の割引債を買う</text><line class="ax" x1="40" x2="350" y1="96" y2="96"/><rect class="fo" x="57" y="96" width="26" height="29.703"/><text class="to m" x="70" y="140.703">−99.01</text><rect class="fi" x="182" y="66" width="26" height="30"/><text class="ti m" x="195" y="59">+100</text><text x="4" y="172">② 2年満期の割引債を空売りする</text><line class="ax" x1="40" x2="350" y1="228" y2="228"/><rect class="fi" x="57" y="198.879" width="26" height="29.1206"/><text class="ti m" x="70" y="191.879">+97.07</text><rect class="fo" x="307" y="228" width="26" height="30"/><text class="to m" x="320" y="273">−100</text><text x="4" y="304">③ 1年後に、その時の1年金利で運用する</text><line class="ax" x1="40" x2="350" y1="376" y2="376"/><rect class="fo" x="182" y="376" width="26" height="30"/><text class="to m" x="195" y="421">−100</text><rect class="fi" x="307" y="346" width="26" height="30"/><rect class="li" x="307" y="334" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="308" y="327">+100+変動利息</text><line class="gd" x1="4" x2="356" y1="436" y2="436"/><text class="t" x="4" y="458">合計：2回目の変動利息を受け取るのと同じ</text><line class="ax" x1="40" x2="350" y1="506" y2="506"/><rect class="fo" x="57" y="506" width="26" height="12"/><text class="to m" x="70" y="533">−1.94</text><text class="t m" x="195" y="499">0</text><rect class="li" x="307" y="494" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="320" y="487">+変動利息</text>
+</svg>
+<figcaption>銀行Aの受払い（億円）。②の空売りは、2年後に100億円を返す借入れと同じである。合計の行の棒は、見やすいように大きな縮尺で描いた。</figcaption></figure>
+<p>1年後に受け取る100億円は、全額を運用に回すので手元に残らない。2年後には、運用した元本の100億円が戻り、空売りした割引債の返済に消える。残るのは運用の利息だけである。1年金利が1%になっていれば1億円、5%になっていれば5億円が残り、どちらの場合も、2回目の変動利息とちょうど同じ額になる。金利がいくらになっても一致するのである。</p>
+<p>この組合せに今日必要な資金は、買いの99.01億円から空売りの97.07億円を引いた1.94億円である。1年後には追加の資金がいらない。したがって、2回目の変動利息の今日の価値は1.94億円に決まる。利息の額は未定だが、それを作る費用は今日決まっている。</p>
+<p>この手順を文字で書く。時点 $t_{i-1}$ に市場で決まる、$t_i$ までの金利を $L_i$ とする。想定元本1円当たりの利息 $\delta_iL_i$ は、次のように作れる。</p>
+<div class="scroll"><table>
+<thead><tr><th>取引</th><th class="r">今日</th><th class="r">時点 $t_{i-1}$</th><th class="r">時点 $t_i$</th></tr></thead>
+<tbody><tr><td>$t_{i-1}$ 満期の割引債を買う</td><td class="r">$-P(0,t_{i-1})$</td><td class="r">$+1$</td><td class="r">$0$</td></tr>
+<tr><td>$t_i$ 満期の割引債を空売り</td><td class="r">$+P(0,t_i)$</td><td class="r">$0$</td><td class="r">$-1$</td></tr>
+<tr><td>金利 $L_i$ で運用</td><td class="r">$0$</td><td class="r">$-1$</td><td class="r">$1+\delta_iL_i$</td></tr>
+<tr class="sum"><td>合計</td><td class="r">$P(0,t_i)-P(0,t_{i-1})$</td><td class="r">$0$</td><td class="r">$\delta_iL_i$</td></tr></tbody></table></div>
+<p>今日の合計の符号を変えたものが費用、すなわち価値である。想定元本 $N$ の $i$ 回目の変動利息の価値は、次のようになる。</p>
+<div class="math key">$$
+V_i(0)=N\{P(0,t_{i-1})-P(0,t_i)\}
+\tag{5.2}
+$$</div>
+<p>1回目の利息にも、この式を使える。$t_0=0$ なので、一行目の割引債の買いは今日の1円をそのまま用意することに当たり、$P(0,0)=1$ となる。例では $100\times(1-0.990099)=0.99$ 億円で、確定した1.00億円に1年の割引係数を掛けた額と一致する。</p>
+<h3>フォワード金利に置き換えてよい理由</h3>
+<p>式(5.2)を、確定した利息と同じ「金額×割引係数」の形に直す。第3章の式(3.4)で定めた、時点 $t_{i-1}$ から $t_i$ までのフォワード金利を $F_i=F(0;t_{i-1},t_i)$ と書く。その定義から、$P(0,t_{i-1})=(1+\delta_iF_i)P(0,t_i)$ である。これを式(5.2)に入れると、</p>
+<div class="math key">$$
+V_i(0)=N\delta_iF_i\,P(0,t_i)
+\tag{5.3}
+$$</div>
+<p>を得る。例では $100\times0.0200\times0.970685=1.94$ 億円で、費用から求めた額と同じになる。</p>
+<p>式(5.3)は、未定の $L_i$ をフォワード金利 $F_i$ に置き換え、確定した利息として割り引く計算になっている。しかし、将来の金利が $F_i$ になると予想しているわけではない。変動利息と、金利 $F_i$ の確定した利息とは、今日の価値が等しく、差額なしに交換できる。だから、価値の計算では入れ替えてよいのである。実際に2年後に受け払いする額は、1年後の市場の金利で決まる。</p>
+<p>この置き換えには条件がある。上の取引で利息が過不足なく一致したのは、期間の初めに決まった金利の利息が、同じ期間の終わりに支払われるからであり、また、その指標の金利で実際に運用できるからである。例えば、同じ利息を期間の初めに受け取る契約では、フォワード金利をそのまま当てはめることはできない。指標の金利で運用できない場合は、第6章で扱う。</p>
+<h3>各回の価値を足す</h3>
+<p>変動レグの価値 $V_{\mathrm{flt}}$ は、各回の利息の価値の合計である。式(5.2)を $i=1$ から $n$ まで足すと、</p>
+<div class="math">$$
+\begin{aligned}
+V_{\mathrm{flt}}(0)&amp;=N\bigl[\{P(0,t_0)-P(0,t_1)\}\\
+&amp;\qquad+\{P(0,t_1)-P(0,t_2)\}\\
+&amp;\qquad+\cdots+\{P(0,t_{n-1})-P(0,t_n)\}\bigr]
+\end{aligned}
+$$</div>
+<p>となる。ある回の終わりの割引係数が、次の回の初めの割引係数と打ち消し合い、最初と最後だけが残る。このような和を<strong>望遠和</strong>（telescoping sum）という。取引で言えば、ある回の複製で空売りした割引債を、次の回の複製で買い戻している。$P(0,t_0)=1$ なので、</p>
+<div class="math key">$$
+V_{\mathrm{flt}}(0)=N\{1-P(0,t_n)\}
+\tag{5.4}
+$$</div>
+<p>を得る。例では $100\times(1-0.942413)=5.76$ 億円である。途中の割引係数もフォワード金利も、一つずつ求める必要はない。</p>
+<figure><b>図5.4　変動利息の価値の合計は、割引係数の最初と最後の差になる</b>
+<svg viewBox="0 0 360 266" role="img" aria-label="100億円に割引係数を掛けた価値は、今日100、1年99.01、2年97.07、3年94.24と階段状に下がる。段差の0.99、1.94、2.83が各回の変動利息の価値で、合計は5.76。">
+<text x="4" y="12">今日の価値（億円）</text><line class="ax" x1="30" x2="350" y1="242" y2="242"/><text class="m" x="46" y="260">今日</text><text class="m" x="132" y="260">1年後</text><text class="m" x="218" y="260">2年後</text><text class="m" x="304" y="260">3年後</text><path class="lk" d="M46 50.0H132"/><path class="li" stroke-width="5" d="M132 50.0V79.7"/><path class="dash" d="M132 83.7V242"/><text class="ti e" x="124" y="71.8515">1回目 0.99</text><text class="t m" x="80" y="42">100.00</text><path class="lk" d="M132 79.7H218"/><path class="li" stroke-width="5" d="M218 79.7V137.9"/><path class="dash" d="M218 141.9V242"/><text class="ti e" x="210" y="117.824">2回目 1.94</text><text class="t m" x="175" y="71.703">99.01</text><path class="lk" d="M218 137.9H304"/><path class="li" stroke-width="5" d="M304 137.9V222.8"/><path class="dash" d="M304 226.8V242"/><text class="ti e" x="296" y="189.353">3回目 2.83</text><text class="t m" x="261" y="129.944">97.07</text><path class="lk" d="M304 222.8H350"/><text class="t m" x="331" y="214.761">94.24</text>
+</svg>
+<figcaption>横の太い線は、各時点に受け取る100億円の今日の価値。段差が、その時点に受け取る変動利息の今日の価値に当たる。縦は、94億円付近より上だけを描いた。</figcaption></figure>
+<h3>元本を含めた価値との違い</h3>
+<p>式(5.4)の二つの項も、取引として読める。$N$ は、今日の100億円を1年ごとに市場の金利で運用し直す取引の元手、$NP(0,t_n)$ は、最後に戻る元本100億円の今日の価値である。</p>
+<figure><b>図5.5　運用の100億円から最後の元本を除くと、5.76億円が残る</b>
+<svg viewBox="0 0 360 430" role="img" aria-label="100億円を1年ずつ市場の金利で運用すると、毎年変動利息を受け取り、3年後に100億円が戻る。3年満期の割引債を空売りすると、今日94.24億円を受け取り3年後に100億円を払う。合計は今日5.76億円を払い、変動利息を3回受け取る取引になる。">
+<text class="t m" x="45" y="14">今日</text><text class="t m" x="135" y="14">1年後</text><text class="t m" x="225" y="14">2年後</text><text class="t m" x="315" y="14">3年後</text><text x="4" y="42">① 100億円を、1年ごとに市場の金利で運用する</text><line class="ax" x1="20" x2="350" y1="108" y2="108"/><rect class="fo" x="32" y="108" width="26" height="30"/><text class="to m" x="45" y="153">−100</text><rect class="li" x="122" y="96" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="135" y="89">+変動利息</text><rect class="li" x="212" y="96" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="225" y="89">+変動利息</text><rect class="fi" x="302" y="78" width="26" height="30"/><rect class="li" x="302" y="66" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="306" y="59">+100+変動利息</text><text x="4" y="184">② 3年満期の割引債を空売りする</text><line class="ax" x1="20" x2="350" y1="240" y2="240"/><rect class="fi" x="32" y="211.728" width="26" height="28.2724"/><text class="ti m" x="45" y="204.728">+94.24</text><rect class="fo" x="302" y="240" width="26" height="30"/><text class="to m" x="315" y="285">−100</text><line class="gd" x1="4" x2="356" y1="302" y2="302"/><text class="t" x="4" y="324">合計：3回の変動利息だけを受け取る</text><line class="ax" x1="20" x2="350" y1="378" y2="378"/><rect class="fo" x="32" y="378" width="26" height="17.2761"/><text class="to m" x="45" y="410.276">−5.76</text><rect class="li" x="122" y="366" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="135" y="359">+変動利息</text><rect class="li" x="212" y="366" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="225" y="359">+変動利息</text><rect class="li" x="302" y="366" width="26" height="12" stroke-dasharray="4 3"/><text class="ti m" x="315" y="359">+変動利息</text>
+</svg>
+<figcaption>銀行Aの受払い（億円）。①は、運用を始める100億円の支払いまで含めると今日の価値がゼロになる。変動利息の棒と合計の行は、大きな縮尺で描いた。</figcaption></figure>
+<p>第4章では、元本の受渡しも含めた変動金利の借入れは、今日の価値がゼロになるとした。式(5.4)の価値はゼロではないが、二つは矛盾しない。何を受払いに含めるかが違うのである。貸す側から見て並べると、次のようになる。</p>
+<div class="scroll"><table>
+<thead><tr><th>含める受払い</th><th>式</th><th class="r">今日の価値（億円）</th></tr></thead>
+<tbody><tr><td>変動利息だけ（スワップの変動レグ）</td><td>$N\{1-P(0,t_n)\}$</td><td class="r">5.76</td></tr>
+<tr><td>変動利息と、最後に戻る元本</td><td>$N$</td><td class="r">100.00</td></tr>
+<tr><td>さらに、今日払う元本</td><td>$N-N$</td><td class="r">0</td></tr></tbody></table></div>
+<p>スワップでは元本を受け渡さないので、変動レグの価値は一行目である。金利が正である限り、利息だけを受け取る権利の価値も正になる。二行目からは、市場の金利で利息が決まる債券の価値は、利払いとリセットを終えた直後にはいつも額面に等しい、という性質も分かる。</p>
+<h3>FRAとOISへの当てはめ</h3>
+<p>変動利息の一回分が評価できれば、FRAの価値も決まる。$t_{i-1}$ から $t_i$ までの期間について、変動利息を受け取り、固定金利 $K$ の利息を払うFRAの価値は、式(5.3)から固定の支払いの価値を引いて</p>
+<div class="math">$$
+N\delta_i(F_i-K)\,P(0,t_i)
+$$</div>
+<p>となる。価値がゼロになる固定金利は、フォワード金利 $F_i$ である。実際のFRAでは、利息の差額を $1+\delta_iL_i$ で割って期間の初めに決済することが多いが、その額を金利 $L_i$ で運用すれば期間の終わりに同じ差額になるので、価値は変わらない。</p>
+<p>OISでは、三つ目の取引を、毎日の翌日物金利で運用し直す取引に替える。運用し直しても今日の費用は変わらないので、翌日物金利で運用と借入れができ、割引にも同じカーブを使うなら、式(5.2)と式(5.4)がそのまま成り立つ。</p>
+<h2>5.4　パースワップレートとスワップの時価</h2>
+<p>固定受けの銀行Aは、固定レグを受け取り、変動レグを支払う。今日のスワップの価値は、式(5.1)と式(5.4)の差である。</p>
+<div class="math">$$
+\begin{aligned}
+V(0)&amp;=V_{\mathrm{fix}}(0)-V_{\mathrm{flt}}(0)\\
+&amp;=NK\,A_n-N\{1-P(0,t_n)\}
+\end{aligned}
+$$</div>
+<p>例では $6.39-5.76=0.63$ 億円になる。</p>
+<h3>価値をゼロにする固定金利</h3>
+<p>価値がゼロになる固定金利を<strong>パースワップレート</strong>（par swap rate）、または単にスワップレートという。上の式をゼロと置き、$K$ を $c_n$ に替えて解くと、</p>
+<div class="math key">$$
+c_n=\frac{1-P(0,t_n)}{A_n}
+=\sum_{i=1}^{n}\frac{\delta_iP(0,t_i)}{A_n}\,F_i
+\tag{5.5}
+$$</div>
+<p>となる。二つ目の等号では、変動レグの価値を、式(5.3)の合計で書いた。例では $0.057587/2.903197\simeq1.984\%$ である。</p>
+<p>一つ目の形は、第3章で債券から求めたパーレートの式(3.5)と同じである。第4章では、元本も含めた変動金利の借入れの価値がゼロになることから、市場のスワップレートをパーレートとして扱った。ここでは、変動利息だけを一回ずつ評価して足し、同じ結果に達した。二つ目の形は式(3.6)と同じで、スワップレートが、割引係数の大きさに応じて重みを付けた、フォワード金利の平均であることを示す。1%、2%、3%の平均が2%をわずかに下回るのは、近い期間ほど割引係数が大きく、重みも大きいからである。</p>
+<h3>契約レートとの差が時価になる</h3>
+<p>式(5.5)の一つ目の等号から、$1-P(0,t_n)=c_nA_n$ である。変動レグの価値をこれで置き換えると、スワップの価値は次の形にまとまる。</p>
+<div class="math key">$$
+\begin{aligned}
+\text{固定受け：}\quad V(0)&amp;=N(K-c_n)\,A_n\\
+\text{固定払い：}\quad V(0)&amp;=N(c_n-K)\,A_n
+\end{aligned}
+\tag{5.6}
+$$</div>
+<p>契約の固定金利と、いまの市場のスワップレートとの差に、年金現価を掛けた額である。例では $100\times(0.0220-0.01984)\times2.9032\simeq0.63$ 億円となり、二つのレグの差と一致する。</p>
+<p>この式の意味も、取引で確かめられる。銀行Aが、金融機関Hと、想定元本も利払日も同じで向きが反対のスワップを、市場の1.984%で結んだとする。1.984%での契約の価値はゼロなので、今日の受払いはない。</p>
+<figure><b>図5.6　反対向きのスワップを重ねると、固定金利の差だけが残る</b>
+<svg viewBox="0 0 360 406" role="img" aria-label="法人Bとのスワップでは毎年2.200億円を受け取り変動利息を払う。金融機関Hとのスワップでは毎年1.984億円を払い変動利息を受け取る。変動利息は打ち消し合い、毎年0.216億円の受取りが残る。">
+<text class="t m" x="75" y="14">1年後</text><text class="t m" x="185" y="14">2年後</text><text class="t m" x="295" y="14">3年後</text><text x="4" y="42">法人Bとのスワップ（固定受け）</text><line class="ax" x1="30" x2="340" y1="100" y2="100"/><rect class="fi" x="62" y="69.2" width="26" height="30.8"/><text class="ti m" x="75" y="62.2">+2.200</text><rect class="lo" x="62" y="100" width="26" height="22" stroke-dasharray="4 3"/><text class="to m" x="75" y="137">−変動利息</text><rect class="fi" x="172" y="69.2" width="26" height="30.8"/><text class="ti m" x="185" y="62.2">+2.200</text><rect class="lo" x="172" y="100" width="26" height="22" stroke-dasharray="4 3"/><text class="to m" x="185" y="137">−変動利息</text><rect class="fi" x="282" y="69.2" width="26" height="30.8"/><text class="ti m" x="295" y="62.2">+2.200</text><rect class="lo" x="282" y="100" width="26" height="22" stroke-dasharray="4 3"/><text class="to m" x="295" y="137">−変動利息</text><text x="4" y="176">金融機関Hとのスワップ（固定払い）</text><line class="ax" x1="30" x2="340" y1="232" y2="232"/><rect class="li" x="62" y="210" width="26" height="22" stroke-dasharray="4 3"/><text class="ti m" x="75" y="203">+変動利息</text><rect class="fo" x="62" y="232" width="26" height="27.77"/><text class="to m" x="75" y="274.77">−1.984</text><rect class="li" x="172" y="210" width="26" height="22" stroke-dasharray="4 3"/><text class="ti m" x="185" y="203">+変動利息</text><rect class="fo" x="172" y="232" width="26" height="27.77"/><text class="to m" x="185" y="274.77">−1.984</text><rect class="li" x="282" y="210" width="26" height="22" stroke-dasharray="4 3"/><text class="ti m" x="295" y="203">+変動利息</text><rect class="fo" x="282" y="232" width="26" height="27.77"/><text class="to m" x="295" y="274.77">−1.984</text><line class="gd" x1="4" x2="356" y1="294" y2="294"/><text class="t" x="4" y="316">合計：確定した受取り</text><line class="ax" x1="30" x2="340" y1="364" y2="364"/><rect class="fi" x="62" y="354.91" width="26" height="9.08987"/><text class="ti m" x="75" y="347.91">+0.216</text><rect class="fi" x="172" y="354.91" width="26" height="9.08987"/><text class="ti m" x="185" y="347.91">+0.216</text><rect class="fi" x="282" y="354.91" width="26" height="9.08987"/><text class="ti m" x="295" y="347.91">+0.216</text><text class="t m" x="180" y="396">割引係数を掛けて合計すると、今日の 0.63億円</text>
+</svg>
+<figcaption>銀行Aの受払い（億円）。二つのスワップの変動利息は、同じ日に同じ指標で決まるので、毎回等しい。合計の行は大きな縮尺で描いた。</figcaption></figure>
+<p>変動利息は打ち消し合い、固定金利の差0.216%に当たる年0.216億円だけが残る。確定した受取りになったので、割引係数を掛けて足せば0.63億円である。スワップの時価は、反対の取引で変動金利を消したときに残る固定の受取りの、今日の価値なのである。</p>
+<p>ただし、0.63億円がそのまま銀行Aの利益になるとは限らない。この章では、不履行も担保も、取引にかかる費用もないと仮定した。実際の対顧客取引では、市場より有利に見える固定金利の中に、法人Bの不履行に備える費用や、資金と資本の費用が含まれることがある。それらの評価は、第6部以降で扱う。</p>
+<h3>合計がゼロでも、各回の価値はゼロではない</h3>
+<p>時価を利払いの回ごとに分けてみる。</p>
+<div class="scroll"><table>
+<thead><tr><th>利払い</th><th class="r">固定の受取りの価値</th><th class="r">変動の支払いの価値</th><th class="r">差引き（億円）</th></tr></thead>
+<tbody><tr><td>1年後</td><td class="r">2.18</td><td class="r">−0.99</td><td class="r">+1.19</td></tr>
+<tr><td>2年後</td><td class="r">2.14</td><td class="r">−1.94</td><td class="r">+0.19</td></tr>
+<tr><td>3年後</td><td class="r">2.07</td><td class="r">−2.83</td><td class="r">−0.75</td></tr>
+<tr class="sum"><td>合計</td><td class="r">6.39</td><td class="r">−5.76</td><td class="r">+0.63</td></tr></tbody></table></div>
+<p>固定受けの価値は、1回目が正で、3回目が負になる。フォワード金利が年を追って上がるのに、受け取る固定金利は一定だからである。契約の固定金利を1.984%に下げれば合計はゼロになるが、1回目が正で3回目が負という並びは残る。このため、パースワップレートで結んだスワップも、利払いが進み、金利が動くにつれて、価値がゼロから離れていく。</p>
+<h2>5.5　契約後の時価</h2>
+<p>契約から半年がたち、市場の金利が上がったとする。この日を評価日として、同じ契約の時価を求める。固定金利は2.20%のままで、1回目の変動利息も、契約日に決まった1.00億円のままである。市場では、半年後から見た残り半年の金利が年1.50%、その後の二つの1年間のフォワード金利が2.50%と3.50%になった。契約日の表にあった1.00%、2.00%、3.00%と比べて、それぞれ0.50%高い。</p>
+<figure><b>図5.7　1年後の変動利息はもう決まり、その後の利息だけが市場とともに動く</b>
+<svg viewBox="0 0 360 226" role="img" aria-label="契約から半年後の時間軸。1年後に固定2.20億円を受け取り、確定した変動利息1.00億円を払う。2年後と3年後の変動利息は未定で、その時点のフォワード金利は2.50%と3.50%である。">
+<text class="m" x="30" y="14">契約日</text><text class="t m" x="79" y="14">評価日</text><text class="m" x="128" y="14">1年後</text><text class="m" x="226" y="14">2年後</text><text class="m" x="324" y="14">3年後</text><line class="ax" x1="20" x2="345" y1="86" y2="86"/><path class="lk" d="M79.0 22V150"/><rect class="fi" x="115" y="59.6" width="26" height="26.4"/><text class="ti m" x="128" y="52.6">+2.20</text><rect class="fi" x="213" y="59.6" width="26" height="26.4"/><text class="ti m" x="226" y="52.6">+2.20</text><rect class="fi" x="311" y="59.6" width="26" height="26.4"/><text class="ti m" x="324" y="52.6">+2.20</text><rect class="fo" x="115" y="86" width="26" height="12"/><text class="to m" x="128" y="113">−1.00</text><rect class="lo" x="213" y="86" width="26" height="30" stroke-dasharray="4 3"/><text class="to m" x="226" y="131">−未定</text><rect class="lo" x="311" y="86" width="26" height="42" stroke-dasharray="4 3"/><text class="to m" x="324" y="143">−未定</text><line class="gd" x1="4" x2="356" y1="162" y2="162"/><text x="4" y="182">変動金利</text><text x="4" y="204">の状態</text><text class="t m" x="128" y="182">1.00%</text><text class="m" x="128" y="204">確定</text><text class="t m" x="226" y="182">2.50%</text><text class="t m" x="324" y="182">3.50%</text><text class="m" x="275" y="204">評価日のフォワード金利</text>
+</svg>
+<figcaption>銀行Aの受払い（億円）。時点は契約日から数える。破線の棒の高さはフォワード金利に合わせたが、実際の金額は1年後と2年後に決まる。</figcaption></figure>
+<h3>リセット済みの利息を分ける</h3>
+<p>評価する時点を $t$ とし、$0&lt;t&lt;t_1$ とする。$P(t,T)$ は、時点 $t$ に市場で観測される、満期 $T$ の割引係数である。1回目の変動金利 $L_1$ は契約日に決まっているので、その利息は確定した受払いとして割り引く。例の $L_1$ は1.00%である。</p>
+<p>2回目以降の利息は、まだ決まっていない。時点 $t$ の割引債を使えば、5.3節と同じ複製ができるので、それぞれの価値は $N\{P(t,t_{i-1})-P(t,t_i)\}$ であり、合計は $N\{P(t,t_1)-P(t,t_n)\}$ になる。望遠和が、1ではなく、次の利払日の割引係数 $P(t,t_1)$ から始まる点が、契約日と違う。二つを足して、変動レグの価値は</p>
+<div class="math key">$$
+\begin{aligned}
+V_{\mathrm{flt}}(t)&amp;=\underbrace{N\delta_1L_1\,P(t,t_1)}_{\text{確定した利息}}\\
+&amp;\quad+\underbrace{N\{P(t,t_1)-P(t,t_n)\}}_{\text{未定の利息}}
+\end{aligned}
+\tag{5.7}
+$$</div>
+<p>となる。固定受けと固定払いの時価は、残っている固定の利息をすべて数えて、次のように書ける。</p>
+<div class="math key">$$
+\begin{aligned}
+V_{\text{固定受け}}(t)&amp;=NK\sum_{i=1}^{n}\delta_iP(t,t_i)-V_{\mathrm{flt}}(t)\\
+V_{\text{固定払い}}(t)&amp;=-V_{\text{固定受け}}(t)
+\end{aligned}
+\tag{5.8}
+$$</div>
+<p>評価の時点が期間の途中でも、次の利払日に受け取るのは1年分の利息の全額なので、$\delta_1$ は1のままにする。契約から評価日までに相当する分の利息（経過利息）も、この時価に含まれる。式(5.6)は、変動レグの価値を式(5.4)で書けるリセットの日に導いたものなので、期間の途中ではそのまま使えない。</p>
+<h3>半年後の数値</h3>
+<p>割引係数を、近い時点から順に求める。最初の期間は残り0.5年である。</p>
+<div class="math">$$
+\begin{aligned}
+P(0.5,1)&amp;=\frac{1}{1+0.5\times0.0150}=0.992556\\[8pt]
+P(0.5,2)&amp;=\frac{0.992556}{1.0250}=0.968347\\[8pt]
+P(0.5,3)&amp;=\frac{0.968347}{1.0350}=0.935601
+\end{aligned}
+$$</div>
+<p>三つの割引係数の合計は2.896504なので、固定レグは $2.20\times2.896504=6.37$ 億円である。変動レグは、式(5.7)により、</p>
+<div class="math">$$
+\begin{aligned}
+V_{\mathrm{flt}}(0.5)&amp;=1.00\times0.992556\\
+&amp;\quad+100\times(0.992556-0.935601)\\
+&amp;=0.99+5.70=6.69\ \text{億円}
+\end{aligned}
+$$</div>
+<p>となる。固定受けの銀行Aの時価は $6.37-6.69=-0.32$ 億円である。同じ条件で固定払いなら、時価は $+0.32$ 億円になる。</p>
+<p>契約日に $+0.63$ 億円だった時価が、利払いを一度も迎えないうちに負に変わった。2回目以降に支払う変動利息の価値が増えたのに、受け取る固定金利は2.20%のままだからである。反対に、1回目に支払う変動利息は、金利が上がっても1.00億円から増えない。</p>
+<p>固定レグの価値が6.39億円から6.37億円に変わったのは、二つの影響が重なった結果である。半年がたって、どの受取りも支払日に近づいた。金利が契約日の水準のままなら、割引係数が上がり、固定レグの価値は6.42億円に増えていた。実際には金利が0.50%上がったので、そこから0.05億円減って6.37億円になった。</p>
+<h3>金利の向きと時価の符号</h3>
+<p>同じ半年後の時点で、金利の動きだけを変えて比べる。「変化なし」は、残り半年の金利が年1.00%、その後のフォワード金利が2.00%と3.00%の場合である。「低下」と「上昇」は、三つの金利を、そこから一律に0.50%ずつ動かした場合とする。</p>
+<div class="scroll"><table>
+<thead><tr><th>半年後の金利</th><th class="r">固定レグ</th><th class="r">変動レグ</th><th class="r">固定受け</th><th class="r">固定払い</th></tr></thead>
+<tbody><tr><td>低下（−0.50%）</td><td class="r">6.47</td><td class="r">4.87</td><td class="r">+1.60</td><td class="r">−1.60</td></tr>
+<tr><td>変化なし</td><td class="r">6.42</td><td class="r">5.79</td><td class="r">+0.63</td><td class="r">−0.63</td></tr>
+<tr><td>上昇（+0.50%）</td><td class="r">6.37</td><td class="r">6.69</td><td class="r">−0.32</td><td class="r">+0.32</td></tr></tbody></table></div>
+<p>単位は億円である。レグの欄は価値の大きさで、固定受けと固定払いの欄はスワップの時価である。</p>
+<figure><b>図5.8　金利が上がると固定受けは損をし、固定払いは同じ額だけ得をする</b>
+<svg viewBox="0 0 360 264" role="img" aria-label="横軸は契約日の後のフォワード金利の変化。固定受けの時価は1%低下で+2.58億円、変化なしで+0.63億円、0.5%上昇で−0.32億円、1%上昇で−1.24億円。固定払いは符号が反対になる。">
+<text x="4" y="12">時価（億円）</text><line class="gd" x1="46" x2="326" y1="218" y2="218"/><text class="e" x="38" y="222">−3</text><line class="gd" x1="46" x2="326" y1="186" y2="186"/><text class="e" x="38" y="190">−2</text><line class="gd" x1="46" x2="326" y1="154" y2="154"/><text class="e" x="38" y="158">−1</text><line class="ax" x1="46" x2="326" y1="122" y2="122"/><text class="e" x="38" y="126">0</text><line class="gd" x1="46" x2="326" y1="90" y2="90"/><text class="e" x="38" y="94">+1</text><line class="gd" x1="46" x2="326" y1="58" y2="58"/><text class="e" x="38" y="62">+2</text><line class="gd" x1="46" x2="326" y1="26" y2="26"/><text class="e" x="38" y="30">+3</text><path class="li" d="M46.0 39.4L60.0 45.7L74.0 52.0L88.0 58.4L102.0 64.6L116.0 70.9L130.0 77.1L144.0 83.3L158.0 89.5L172.0 95.7L186.0 101.8L200.0 107.9L214.0 114.0L228.0 120.1L242.0 126.1L256.0 132.1L270.0 138.1L284.0 144.1L298.0 150.0L312.0 155.9L326.0 161.8"/><path class="lo" d="M46.0 204.6L60.0 198.3L74.0 192.0L88.0 185.6L102.0 179.4L116.0 173.1L130.0 166.9L144.0 160.7L158.0 154.5L172.0 148.3L186.0 142.2L200.0 136.1L214.0 130.0L228.0 123.9L242.0 117.9L256.0 111.9L270.0 105.9L284.0 99.9L298.0 94.0L312.0 88.1L326.0 82.2"/><path class="dash" d="M256.0 26V218"/><circle class="fk" cx="256" cy="132.1" r="4.5"/><circle class="fk" cx="256" cy="111.9" r="4.5"/><text class="to e" x="248" y="99.897">+0.32</text><text class="ti e" x="248" y="152.103">−0.32</text><text class="m" x="46" y="236">−1%</text><text class="m" x="116" y="236">−0.5%</text><text class="m" x="186" y="236">0</text><text class="m" x="256" y="236">+0.5%</text><text class="m" x="326" y="236">+1%</text><text class="e" x="356" y="258">フォワード金利の一律の変化</text><text class="ti" x="85.2" y="45.2">固定受け</text><text class="to" x="85.2" y="208.4">固定払い</text>
+</svg>
+<figcaption>契約日から半年後の時価。横軸の0は、残り半年の金利が1.00%、その後のフォワード金利が2.00%と3.00%の場合を表す。どの点でも、1年後の変動利息は1.00億円で変わらない。</figcaption></figure>
+<p>固定受けは、金利が下がると価値が増え、上がると減る。固定払いはその逆である。どの金利でも、二つの時価は足すとゼロになる。同じ契約を両側から同じカーブで評価しているので、一方の受取りが他方の支払いになるからである。法人Bの側から見れば、この契約の時価は、上昇の場合に $+0.32$ 億円である。</p>
+<p>時価が $-0.32$ 億円になっても、銀行Aが評価日にその額を払うわけではない。実際の受払いは利払日に起き、次の利払日にはなお、固定の2.20億円と変動の1.00億円の差1.20億円を受け取る。評価額の変化と現金の動きの関係は、第11章で扱う。</p>
+<p>この章の計算は、変動金利の指標で運用でき、同じカーブで割り引けることに支えられている。望遠和で途中の割引係数が消えたのも、フォワード金利を作る割引係数と、利息を割り引く割引係数が同じだったからである。市場では、指標とする金利の種類によって金利の水準が異なり、担保の条件も評価に関わる。次章では、フォワード金利を作るカーブと、割引に使うカーブを分けて、スワップを評価する。</p>
+</article>
+<nav class="pager" aria-label="章の移動"><a href="ch-004.html">第4章　イールドカーブの構築</a><a href="index.html">全体の目次</a></nav>
+</main>
+</div>
+</body>
+</html>
